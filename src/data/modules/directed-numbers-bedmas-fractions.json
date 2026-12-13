@@ -1,0 +1,790 @@
+[
+  {
+    "id": "dn-01",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "Subtracting a negative (−a − (−b))",
+    "errorPattern": "Directed Numbers · Subtracting a negative integer",
+    "criterionTag": "MYP 1 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "On the number line, evaluating −8 − (−5) gives",
+      "sentenceAfter": ".",
+      "options": ["−3", "−13", "3", "13"],
+      "correctOption": "−3"
+    },
+    "deducedRuleSummary": "Subtracting a negative number is equivalent to adding its positive opposite: −8 − (−5) = −8 + 5 = −3.",
+    "socraticTree": [
+      {
+        "id": "dn-01-s1",
+        "question": "Subtracting a negative number (− (−5)) is equivalent to which operation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Adding its positive opposite (+5)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "Subtracting 5 further to the left (−5)",
+            "isCorrect": false,
+            "gentleHint": "Think of removing a debt of 5: removing a negative increases your value by +5."
+          }
+        ]
+      },
+      {
+        "id": "dn-01-s2",
+        "question": "Starting at −8 on the number line and moving 5 units to the right (+5), where do you land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−3",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−13",
+            "isCorrect": false,
+            "gentleHint": "Moving right goes toward zero: −8 → −7 → −6 → −5 → −4 → −3."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Using directed-number rules, evaluating −11 − (−7) gives",
+      "sentenceAfter": ".",
+      "options": ["−4", "−18", "4", "18"],
+      "correctOption": "−4"
+    }
+  },
+  {
+    "id": "dn-02",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "Multiplying & dividing signed integers",
+    "errorPattern": "Directed Numbers · Sign rules in products & quotients",
+    "criterionTag": "MYP 1 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Evaluating (−4) × (−6) ÷ (−3) gives",
+      "sentenceAfter": ".",
+      "options": ["−8", "8", "−72", "−13"],
+      "correctOption": "−8"
+    },
+    "deducedRuleSummary": "Same signs give a positive result and different signs give a negative result: (−4) × (−6) = +24, then 24 ÷ (−3) = −8.",
+    "socraticTree": [
+      {
+        "id": "dn-02-s1",
+        "question": "Work left to right and compute (−4) × (−6) first. What is the product of two negative numbers?",
+        "options": [
+          {
+            "id": "a",
+            "text": "+24 (same signs yield a positive product)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−24 (multiplying negatives stays negative)",
+            "isCorrect": false,
+            "gentleHint": "Remember the sign rule: (−) × (−) = (+), because reversing direction twice points positive."
+          }
+        ]
+      },
+      {
+        "id": "dn-02-s2",
+        "question": "Now divide +24 by −3. Since the dividend and divisor have opposite signs, what is the quotient?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−8",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "+8",
+            "isCorrect": false,
+            "gentleHint": "A positive number divided by a negative number produces a negative result."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Evaluating (−5) × (−8) ÷ (−4) gives",
+      "sentenceAfter": ".",
+      "options": ["−10", "10", "−160", "−17"],
+      "correctOption": "−10"
+    }
+  },
+  {
+    "id": "dn-03",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "BEDMAS · Multiplication before subtraction",
+    "errorPattern": "BEDMAS · Working strictly left to right",
+    "criterionTag": "MYP 1 · Criterion A",
+    "prompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Evaluate 24 − 4 × 5 + 3",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "20 × 5 + 3",
+          "isErrorTarget": true,
+          "correction": "24 − 20 + 3"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "100 + 3"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "103"
+        }
+      ],
+      "errorStep": "20 × 5 + 3",
+      "correctStep": "24 − 20 + 3"
+    },
+    "deducedRuleSummary": "Under BEDMAS, multiplication precedes subtraction. Compute 4 × 5 = 20 first, giving 24 − 20 + 3 = 7.",
+    "socraticTree": [
+      {
+        "id": "dn-03-s1",
+        "question": "In 24 − 4 × 5 + 3, which operation has higher priority under BEDMAS: subtraction (24 − 4) or multiplication (4 × 5)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Multiplication (4 × 5) must be evaluated before subtraction",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "Subtraction comes first because it appears further left",
+            "isCorrect": false,
+            "gentleHint": "Left-to-right order only applies to operations at the same priority tier (e.g., + and −)."
+          }
+        ]
+      },
+      {
+        "id": "dn-03-s2",
+        "question": "Replacing 4 × 5 with 20, what should Step 1 read instead of 20 × 5 + 3?",
+        "options": [
+          {
+            "id": "a",
+            "text": "24 − 20 + 3 (which evaluates to 7)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "24 − 20 × 3 (which evaluates to −36)",
+            "isCorrect": false,
+            "gentleHint": "Keep the + 3 unchanged; only replace 4 × 5 with 20."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Evaluate 30 − 6 × 3 + 2",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "24 × 3 + 2",
+          "isErrorTarget": true,
+          "correction": "30 − 18 + 2"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "72 + 2"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "74"
+        }
+      ],
+      "errorStep": "24 × 3 + 2",
+      "correctStep": "30 − 18 + 2"
+    }
+  },
+  {
+    "id": "dn-04",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "Exponents & signs (−a² vs (−a)²)",
+    "errorPattern": "BEDMAS · Exponent precedence over unary minus",
+    "criterionTag": "MYP 2 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Following BEDMAS, the expression −5² + (−2)² evaluates to",
+      "sentenceAfter": ".",
+      "options": ["−21", "29", "21", "−29"],
+      "correctOption": "−21"
+    },
+    "deducedRuleSummary": "Without brackets, the exponent applies only to the base: −5² = −(5²) = −25. With brackets, (−2)² = (−2)(−2) = +4. Thus −25 + 4 = −21.",
+    "socraticTree": [
+      {
+        "id": "dn-04-s1",
+        "question": "In −5², there are no brackets enclosing −5. What does the exponent 2 apply to?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only to 5, so −5² = −(5 × 5) = −25",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "To −5 as a whole, giving (−5) × (−5) = +25",
+            "isCorrect": false,
+            "gentleHint": "Exponents take precedence over the leading minus sign unless brackets enclose −5."
+          }
+        ]
+      },
+      {
+        "id": "dn-04-s2",
+        "question": "Now evaluate (−2)². Because −2 is inside brackets, what is (−2) × (−2)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "+4",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−4",
+            "isCorrect": false,
+            "gentleHint": "Two negative factors multiplied together yield a positive product."
+          }
+        ]
+      },
+      {
+        "id": "dn-04-s3",
+        "question": "Combine the two results: what is −25 + 4?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−21",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−29",
+            "isCorrect": false,
+            "gentleHint": "Adding +4 moves 4 units to the right from −25, closer to zero."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Following BEDMAS, the expression −4² + (−3)² evaluates to",
+      "sentenceAfter": ".",
+      "options": ["−7", "25", "7", "−25"],
+      "correctOption": "−7"
+    }
+  },
+  {
+    "id": "dn-05",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "BEDMAS · Left-to-right for ÷ and ×",
+    "errorPattern": "BEDMAS · Assuming × always precedes ÷",
+    "criterionTag": "MYP 1–2 · Criterion A",
+    "prompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Evaluate 36 ÷ 6 × 2 + 4",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "36 ÷ 12 + 4",
+          "isErrorTarget": true,
+          "correction": "6 × 2 + 4"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "3 + 4"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "7"
+        }
+      ],
+      "errorStep": "36 ÷ 12 + 4",
+      "correctStep": "6 × 2 + 4"
+    },
+    "deducedRuleSummary": "Division and multiplication share equal priority in BEDMAS and are evaluated left to right: 36 ÷ 6 = 6, then 6 × 2 = 12, then 12 + 4 = 16.",
+    "socraticTree": [
+      {
+        "id": "dn-05-s1",
+        "question": "In BEDMAS, how are division (÷) and multiplication (×) prioritised relative to each other?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They share equal priority and are evaluated from left to right",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "Multiplication always takes priority over division",
+            "isCorrect": false,
+            "gentleHint": "D and M form a single priority tier (just like A and S), so we work left to right."
+          }
+        ]
+      },
+      {
+        "id": "dn-05-s2",
+        "question": "Working left to right on 36 ÷ 6 × 2 + 4, what should Step 1 be?",
+        "options": [
+          {
+            "id": "a",
+            "text": "6 × 2 + 4 (computing 36 ÷ 6 first, leading to 16)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "36 ÷ 12 + 4 (computing 6 × 2 first)",
+            "isCorrect": false,
+            "gentleHint": "Since 36 ÷ 6 appears to the left of × 2, divide first."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Evaluate 48 ÷ 4 × 3 − 5",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "48 ÷ 12 − 5",
+          "isErrorTarget": true,
+          "correction": "12 × 3 − 5"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "4 − 5"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "−1"
+        }
+      ],
+      "errorStep": "48 ÷ 12 − 5",
+      "correctStep": "12 × 3 − 5"
+    }
+  },
+  {
+    "id": "dn-06",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "BEDMAS · Brackets with negative multiplier",
+    "errorPattern": "BEDMAS · Subtracting outside brackets before multiplying",
+    "criterionTag": "MYP 2 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Evaluating 10 − 3(2 − 6) gives",
+      "sentenceAfter": ".",
+      "options": ["22", "−28", "−2", "2"],
+      "correctOption": "22"
+    },
+    "deducedRuleSummary": "Evaluate brackets first (2 − 6 = −4), then multiply (−3 × −4 = +12), giving 10 + 12 = 22. Never compute 10 − 3 before multiplying.",
+    "socraticTree": [
+      {
+        "id": "dn-06-s1",
+        "question": "Following BEDMAS, start inside the brackets. What is 2 − 6?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−4",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "+4",
+            "isCorrect": false,
+            "gentleHint": "Subtracting a larger number from a smaller number crosses below zero: 2 − 6 = −4."
+          }
+        ]
+      },
+      {
+        "id": "dn-06-s2",
+        "question": "The expression is now 10 − 3(−4). Multiply before subtracting: what is 3 × (−4)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−12",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "+12",
+            "isCorrect": false,
+            "gentleHint": "A positive number times a negative number produces a negative result."
+          }
+        ]
+      },
+      {
+        "id": "dn-06-s3",
+        "question": "Finally, evaluate 10 − (−12).",
+        "options": [
+          {
+            "id": "a",
+            "text": "22 (subtracting −12 adds 12)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−2 (10 − 12)",
+            "isCorrect": false,
+            "gentleHint": "Watch the double negative: 10 − (−12) = 10 + 12."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Evaluating 8 − 2(3 − 7) gives",
+      "sentenceAfter": ".",
+      "options": ["16", "−24", "0", "−16"],
+      "correctOption": "16"
+    }
+  },
+  {
+    "id": "dn-07",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "Adding fractions with unlike denominators",
+    "errorPattern": "Fractions · Adding numerators and denominators directly",
+    "criterionTag": "MYP 1 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Expressed as a single fraction in simplest form, 2/3 + 3/4 =",
+      "sentenceAfter": ".",
+      "options": ["17/12", "5/7", "6/12", "11/12"],
+      "correctOption": "17/12"
+    },
+    "deducedRuleSummary": "Convert fractions to a common denominator before adding numerators: 2/3 + 3/4 = 8/12 + 9/12 = 17/12.",
+    "socraticTree": [
+      {
+        "id": "dn-07-s1",
+        "question": "Why is 2/3 + 3/4 NOT equal to (2 + 3)/(3 + 4) = 5/7?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Thirds and quarters are different-sized parts; we must convert to a common denominator (12)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "Because 5/7 is less than 1, and fractions cannot sum to more than 1",
+            "isCorrect": false,
+            "gentleHint": "Fractions can certainly sum to more than 1! The issue is that denominators name the unit size."
+          }
+        ]
+      },
+      {
+        "id": "dn-07-s2",
+        "question": "Rewrite both fractions over 12: 2/3 = 8/12 and 3/4 = 9/12. What is 8/12 + 9/12?",
+        "options": [
+          {
+            "id": "a",
+            "text": "17/12",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "17/24",
+            "isCorrect": false,
+            "gentleHint": "Keep the common denominator (12) unchanged and add only the numerators."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Expressed as a single fraction in simplest form, 3/5 + 1/4 =",
+      "sentenceAfter": ".",
+      "options": ["17/20", "4/9", "13/20", "17/40"],
+      "correctOption": "17/20"
+    }
+  },
+  {
+    "id": "dn-08",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "Scaling numerators for common denominators",
+    "errorPattern": "Fractions · Changing denominators without scaling numerators",
+    "criterionTag": "MYP 1–2 · Criterion A",
+    "prompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Compute 5/6 − 1/4",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "Lowest common denominator is 12"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "5/12 − 1/12",
+          "isErrorTarget": true,
+          "correction": "10/12 − 3/12"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "4/12 = 1/3"
+        }
+      ],
+      "errorStep": "5/12 − 1/12",
+      "correctStep": "10/12 − 3/12"
+    },
+    "deducedRuleSummary": "To form equivalent fractions, multiply numerator and denominator by the same non-zero factor: 5/6 = 10/12 and 1/4 = 3/12, giving 7/12.",
+    "socraticTree": [
+      {
+        "id": "dn-08-s1",
+        "question": "To convert 5/6 into twelfths, we multiplied the denominator 6 by 2. What must we do to the numerator 5 to keep the fraction equivalent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Multiply the numerator by 2 as well, giving 10/12",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "Leave the numerator as 5 so the top stays unchanged",
+            "isCorrect": false,
+            "gentleHint": "Changing only the denominator halves the value of the fraction (5/12 ≠ 5/6)."
+          }
+        ]
+      },
+      {
+        "id": "dn-08-s2",
+        "question": "Scaling 1/4 by 3/3 gives 3/12. What should Step 2 read instead of 5/12 − 1/12?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10/12 − 3/12 (which equals 7/12)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "10/12 − 1/12 (which equals 9/12)",
+            "isCorrect": false,
+            "gentleHint": "Both fractions must be scaled: 1/4 = (1 × 3)/(4 × 3) = 3/12."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Compute 3/4 − 2/5",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "Lowest common denominator is 20"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "3/20 − 2/20",
+          "isErrorTarget": true,
+          "correction": "15/20 − 8/20"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "1/20"
+        }
+      ],
+      "errorStep": "3/20 − 2/20",
+      "correctStep": "15/20 − 8/20"
+    }
+  },
+  {
+    "id": "dn-09",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "Dividing fractions (reciprocal)",
+    "errorPattern": "Fractions · Multiplying straight across or inverting dividend",
+    "criterionTag": "MYP 2 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "In simplest form, (3/4) ÷ (9/8) =",
+      "sentenceAfter": ".",
+      "options": ["2/3", "27/32", "3/2", "1/3"],
+      "correctOption": "2/3"
+    },
+    "deducedRuleSummary": "Dividing by a fraction is equivalent to multiplying by its reciprocal: (3/4) ÷ (9/8) = (3/4) × (8/9) = 24/36 = 2/3.",
+    "socraticTree": [
+      {
+        "id": "dn-09-s1",
+        "question": "To divide by 9/8, we multiply by its reciprocal. Which expression is equivalent to (3/4) ÷ (9/8)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(3/4) × (8/9)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "(4/3) × (9/8)",
+            "isCorrect": false,
+            "gentleHint": "Keep the dividend (3/4) unchanged and invert only the divisor (9/8 → 8/9)."
+          }
+        ]
+      },
+      {
+        "id": "dn-09-s2",
+        "question": "Multiply (3/4) × (8/9) = 24/36 and simplify by dividing numerator and denominator by 12.",
+        "options": [
+          {
+            "id": "a",
+            "text": "2/3",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "3/2",
+            "isCorrect": false,
+            "gentleHint": "24 ÷ 12 = 2 (numerator) and 36 ÷ 12 = 3 (denominator)."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "In simplest form, (5/6) ÷ (10/9) =",
+      "sentenceAfter": ".",
+      "options": ["3/4", "25/27", "4/3", "1/2"],
+      "correctOption": "3/4"
+    }
+  },
+  {
+    "id": "dn-10",
+    "moduleId": "directed-numbers-bedmas-fractions",
+    "targetConcept": "BEDMAS with signed fractions",
+    "errorPattern": "Fractions & BEDMAS · Adding fractions before multiplying",
+    "criterionTag": "MYP 2 · Criterion A",
+    "prompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Evaluate 1/2 + 1/2 × (−4/5) + 1/5",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "1 × (−4/5) + 1/5",
+          "isErrorTarget": true,
+          "correction": "1/2 + (−2/5) + 1/5"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "−4/5 + 1/5"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "−3/5"
+        }
+      ],
+      "errorStep": "1 × (−4/5) + 1/5",
+      "correctStep": "1/2 + (−2/5) + 1/5"
+    },
+    "deducedRuleSummary": "BEDMAS applies identically to fractions: multiply 1/2 × (−4/5) = −2/5 first, then add over a common denominator: 5/10 − 4/10 + 2/10 = 3/10.",
+    "socraticTree": [
+      {
+        "id": "dn-10-s1",
+        "question": "In 1/2 + 1/2 × (−4/5) + 1/5, why is replacing 1/2 + 1/2 with 1 in Step 1 invalid?",
+        "options": [
+          {
+            "id": "a",
+            "text": "BEDMAS requires multiplying 1/2 × (−4/5) before performing the addition",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "Because 1/2 + 1/2 equals 1/4 rather than 1",
+            "isCorrect": false,
+            "gentleHint": "1/2 + 1/2 does equal 1, but multiplication binds tighter than addition."
+          }
+        ]
+      },
+      {
+        "id": "dn-10-s2",
+        "question": "Compute 1/2 × (−4/5) in simplest form. What should Step 1 read?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1/2 + (−2/5) + 1/5 (which evaluates to 3/10)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "1/2 + 2/5 + 1/5 (which evaluates to 11/10)",
+            "isCorrect": false,
+            "gentleHint": "A positive fraction times a negative fraction stays negative: (1 × −4)/(2 × 5) = −4/10 = −2/5."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Evaluate 1/3 + 2/3 × (−3/4) + 1/4",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "1 × (−3/4) + 1/4",
+          "isErrorTarget": true,
+          "correction": "1/3 + (−1/2) + 1/4"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "−3/4 + 1/4"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "−2/4 = −1/2"
+        }
+      ],
+      "errorStep": "1 × (−3/4) + 1/4",
+      "correctStep": "1/3 + (−1/2) + 1/4"
+    }
+  }
+]

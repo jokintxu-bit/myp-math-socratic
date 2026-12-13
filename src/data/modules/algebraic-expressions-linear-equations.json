@@ -1,0 +1,772 @@
+[
+  {
+    "id": "alg-01",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Collecting like terms (signed coefficients)",
+    "errorPattern": "Algebra · Misreading leading signs or merging unlike terms",
+    "criterionTag": "MYP 2 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Simplifying 5x − 3y − 2x + 7y produces",
+      "sentenceAfter": ".",
+      "options": ["3x + 4y", "3x − 10y", "7xy", "7x + 4y"],
+      "correctOption": "3x + 4y"
+    },
+    "deducedRuleSummary": "Each sign belongs to the term immediately following it. Group like terms: (5x − 2x) + (−3y + 7y) = 3x + 4y.",
+    "socraticTree": [
+      {
+        "id": "alg-01-s1",
+        "question": "Each sign belongs to the term right after it. Grouping x-terms gives 5x − 2x. How should the y-terms be grouped?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−3y + 7y",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−(3y + 7y) = −10y",
+            "isCorrect": false,
+            "gentleHint": "The minus sign belongs only to 3y; +7y is positive, so compute −3 + 7."
+          }
+        ]
+      },
+      {
+        "id": "alg-01-s2",
+        "question": "Combine each pair of like terms: 5x − 2x and −3y + 7y.",
+        "options": [
+          {
+            "id": "a",
+            "text": "3x + 4y",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "7xy",
+            "isCorrect": false,
+            "gentleHint": "x-terms and y-terms are unlike terms and cannot be combined into a single xy-term."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Simplifying 6a − 5b − 4a + 9b produces",
+      "sentenceAfter": ".",
+      "options": ["2a + 4b", "2a − 14b", "6ab", "10a + 4b"],
+      "correctOption": "2a + 4b"
+    }
+  },
+  {
+    "id": "alg-02",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Expanding a bracket with a negative factor",
+    "errorPattern": "Algebra · Sign error on second term in −k(ax − b)",
+    "criterionTag": "MYP 2 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Expanding −3(2x − 5) gives",
+      "sentenceAfter": ".",
+      "options": ["−6x + 15", "−6x − 15", "−6x − 5", "6x − 15"],
+      "correctOption": "−6x + 15"
+    },
+    "deducedRuleSummary": "Distribute the negative factor to every term inside the brackets: (−3)(2x) + (−3)(−5) = −6x + 15.",
+    "socraticTree": [
+      {
+        "id": "alg-02-s1",
+        "question": "Distributing −3 to 2x gives −6x. Now multiply −3 by the second term −5: what is (−3) × (−5)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "+15 (negative times negative is positive)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−15 (the minus sign inside remains negative)",
+            "isCorrect": false,
+            "gentleHint": "Both −3 and −5 are negative, so their product is positive."
+          }
+        ]
+      },
+      {
+        "id": "alg-02-s2",
+        "question": "Putting both expanded terms together, what is −3(2x − 5)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−6x + 15",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−6x − 5",
+            "isCorrect": false,
+            "gentleHint": "Remember that −3 multiplies both 2x and −5."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Expanding −4(3m − 2) gives",
+      "sentenceAfter": ".",
+      "options": ["−12m + 8", "−12m − 8", "−12m − 2", "12m − 8"],
+      "correctOption": "−12m + 8"
+    }
+  },
+  {
+    "id": "alg-03",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Subtracting a bracketed expression",
+    "errorPattern": "Algebra · Failing to distribute −1 across −(x − c)",
+    "criterionTag": "MYP 2–3 · Criteria A & C",
+    "prompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Expand and simplify: 4(x + 2) − (x − 5)",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "4x + 8 − (x − 5)"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "4x + 8 − x − 5",
+          "isErrorTarget": true,
+          "correction": "4x + 8 − x + 5"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "3x + 3"
+        }
+      ],
+      "errorStep": "4x + 8 − x − 5",
+      "correctStep": "4x + 8 − x + 5"
+    },
+    "deducedRuleSummary": "Subtracting a bracket distributes −1 across every term inside: −(x − 5) = −x + 5, giving 4x + 8 − x + 5 = 3x + 13.",
+    "socraticTree": [
+      {
+        "id": "alg-03-s1",
+        "question": "Rewrite −(x − 5) as −1(x − 5). What happens to the sign of −5 when you multiply by −1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It flips to +5, giving −x + 5",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "It stays −5, giving −x − 5",
+            "isCorrect": false,
+            "gentleHint": "A minus sign in front of brackets reverses the sign of EVERY term inside."
+          }
+        ]
+      },
+      {
+        "id": "alg-03-s2",
+        "question": "Which step in the worked solution therefore contains the algebraic error?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Step 2: it should read 4x + 8 − x + 5 (simplifying to 3x + 13)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "Step 1: 4(x + 2) should expand to 4x + 2",
+            "isCorrect": false,
+            "gentleHint": "4(x + 2) = 4x + 8 in Step 1 is valid; inspect the sign change in Step 2."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Expand and simplify: 3(y + 4) − (y − 6)",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "3y + 12 − (y − 6)"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "3y + 12 − y − 6",
+          "isErrorTarget": true,
+          "correction": "3y + 12 − y + 6"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "2y + 6"
+        }
+      ],
+      "errorStep": "3y + 12 − y − 6",
+      "correctStep": "3y + 12 − y + 6"
+    }
+  },
+  {
+    "id": "alg-04",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Substitution with negative values",
+    "errorPattern": "Algebra · Omitting brackets when substituting negative inputs",
+    "criterionTag": "MYP 2 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "When x = −3, the expression 2x² − 4x evaluates to",
+      "sentenceAfter": ".",
+      "options": ["30", "6", "−30", "−6"],
+      "correctOption": "30"
+    },
+    "deducedRuleSummary": "Enclose negative substitutions in brackets: 2(−3)² − 4(−3) = 2(9) + 12 = 18 + 12 = 30.",
+    "socraticTree": [
+      {
+        "id": "alg-04-s1",
+        "question": "Substitute x = −3 inside brackets: 2(−3)² − 4(−3). What is 2(−3)²?",
+        "options": [
+          {
+            "id": "a",
+            "text": "18, because (−3)² = +9 and 2 × 9 = 18",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−18, because (−3)² = −9",
+            "isCorrect": false,
+            "gentleHint": "The entire value x = −3 is squared: (−3) × (−3) = +9."
+          }
+        ]
+      },
+      {
+        "id": "alg-04-s2",
+        "question": "Now evaluate the second term −4(−3). What is (−4) × (−3)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "+12",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−12",
+            "isCorrect": false,
+            "gentleHint": "Subtracting 4 × (−3) = −12 is equivalent to adding +12."
+          }
+        ]
+      },
+      {
+        "id": "alg-04-s3",
+        "question": "Combine both terms: 18 + 12 = ?",
+        "options": [
+          {
+            "id": "a",
+            "text": "30",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "6",
+            "isCorrect": false,
+            "gentleHint": "Both terms are positive once evaluated: 18 + 12 = 30."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "When n = −2, the expression 3n² − 5n evaluates to",
+      "sentenceAfter": ".",
+      "options": ["22", "2", "−22", "−2"],
+      "correctOption": "22"
+    }
+  },
+  {
+    "id": "alg-05",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Two-step linear equation (negative root)",
+    "errorPattern": "Equations · Sign error when isolating the variable term",
+    "criterionTag": "MYP 2 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Solving the linear equation 4x + 11 = −9 gives x =",
+      "sentenceAfter": ".",
+      "options": ["−5", "0.5", "5", "−0.5"],
+      "correctOption": "−5"
+    },
+    "deducedRuleSummary": "Apply inverse operations to both sides: subtract 11 to get 4x = −20, then divide by 4 to obtain x = −5. Verify: 4(−5) + 11 = −9.",
+    "socraticTree": [
+      {
+        "id": "alg-05-s1",
+        "question": "To isolate 4x in 4x + 11 = −9, subtract 11 from both sides. What is −9 − 11?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−20, giving 4x = −20",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "+2, giving 4x = 2",
+            "isCorrect": false,
+            "gentleHint": "Starting at −9 and subtracting 11 moves 11 units further left on the number line."
+          }
+        ]
+      },
+      {
+        "id": "alg-05-s2",
+        "question": "Now divide both sides of 4x = −20 by 4. What is the value of x?",
+        "options": [
+          {
+            "id": "a",
+            "text": "x = −5",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "x = 5",
+            "isCorrect": false,
+            "gentleHint": "A negative divided by a positive stays negative. Check by substituting back: 4(−5) + 11 = −9."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Solving the linear equation 3x + 11 = −7 gives x =",
+      "sentenceAfter": ".",
+      "options": ["−6", "4/3", "6", "−4/3"],
+      "correctOption": "−6"
+    }
+  },
+  {
+    "id": "alg-06",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Linear equation with brackets",
+    "errorPattern": "Equations · Expanding only the first term in a bracket",
+    "criterionTag": "MYP 2–3 · Criteria A & C",
+    "prompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Solve: 3(2x − 5) = 21",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "6x − 5 = 21",
+          "isErrorTarget": true,
+          "correction": "6x − 15 = 21"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "6x = 26"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "x = 13/3"
+        }
+      ],
+      "errorStep": "6x − 5 = 21",
+      "correctStep": "6x − 15 = 21"
+    },
+    "deducedRuleSummary": "Distribute the outside factor to every term inside the brackets: 3(2x − 5) = 6x − 15 = 21, so 6x = 36 and x = 6.",
+    "socraticTree": [
+      {
+        "id": "alg-06-s1",
+        "question": "When expanding 3(2x − 5), the factor 3 must multiply both terms inside. What is 3 × (−5)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−15, so Step 1 must read 6x − 15 = 21",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "−5, because 3 only multiplies the variable term 2x",
+            "isCorrect": false,
+            "gentleHint": "By the distributive law, a(b − c) = ab − ac: both terms are multiplied by a."
+          }
+        ]
+      },
+      {
+        "id": "alg-06-s2",
+        "question": "Solving the corrected equation 6x − 15 = 21, add 15 to both sides to get 6x = 36. What is x?",
+        "options": [
+          {
+            "id": "a",
+            "text": "x = 6",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "x = 1",
+            "isCorrect": false,
+            "gentleHint": "Add 15 (not subtract): 21 + 15 = 36, then divide by 6."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Solve: 4(2x − 3) = 20",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "8x − 3 = 20",
+          "isErrorTarget": true,
+          "correction": "8x − 12 = 20"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "8x = 23"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "x = 23/8"
+        }
+      ],
+      "errorStep": "8x − 3 = 20",
+      "correctStep": "8x − 12 = 20"
+    }
+  },
+  {
+    "id": "alg-07",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Unknowns on both sides",
+    "errorPattern": "Equations · Moving terms without applying inverse operations",
+    "criterionTag": "MYP 2–3 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Solving 7x − 4 = 3x + 12 yields x =",
+      "sentenceAfter": ".",
+      "options": ["4", "2", "1.6", "−4"],
+      "correctOption": "4"
+    },
+    "deducedRuleSummary": "Balance both sides by subtracting 3x (giving 4x − 4 = 12), then adding 4 (4x = 16), so x = 4. Check: 7(4) − 4 = 24 and 3(4) + 12 = 24.",
+    "socraticTree": [
+      {
+        "id": "alg-07-s1",
+        "question": "To collect variable terms on the left side of 7x − 4 = 3x + 12, subtract 3x from both sides. What equation remains?",
+        "options": [
+          {
+            "id": "a",
+            "text": "4x − 4 = 12",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "10x − 4 = 12",
+            "isCorrect": false,
+            "gentleHint": "To cancel +3x on the right, subtract 3x from both sides: 7x − 3x = 4x."
+          }
+        ]
+      },
+      {
+        "id": "alg-07-s2",
+        "question": "Now add 4 to both sides of 4x − 4 = 12 to obtain 4x = 16. What is x?",
+        "options": [
+          {
+            "id": "a",
+            "text": "x = 4",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "x = 2",
+            "isCorrect": false,
+            "gentleHint": "Adding 4 to 12 gives 16 (not 8), and 16 ÷ 4 = 4."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Solving 8x − 5 = 5x + 10 yields x =",
+      "sentenceAfter": ".",
+      "options": ["5", "5/3", "15/13", "−5"],
+      "correctOption": "5"
+    }
+  },
+  {
+    "id": "alg-08",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Isolating a negative variable coefficient",
+    "errorPattern": "Equations · Dropping the negative sign on the variable term",
+    "criterionTag": "MYP 2–3 · Criteria A & C",
+    "prompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Solve: 14 − 3x = x + 2",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "Subtract x from both sides: 14 − 4x = 2"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "Subtract 14 from both sides: 4x = −12",
+          "isErrorTarget": true,
+          "correction": "Subtract 14 from both sides: −4x = −12"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "Divide by 4: x = −3"
+        }
+      ],
+      "errorStep": "Subtract 14 from both sides: 4x = −12",
+      "correctStep": "Subtract 14 from both sides: −4x = −12"
+    },
+    "deducedRuleSummary": "The minus sign stays attached to 4x after subtracting 14: −4x = −12, dividing by −4 gives x = 3. Verify: 14 − 3(3) = 5 = 3 + 2.",
+    "socraticTree": [
+      {
+        "id": "alg-08-s1",
+        "question": "In Step 1 we have 14 − 4x = 2. When you subtract 14 from both sides, what remains on the left-hand side?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−4x (the minus sign belongs to 4x)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "4x (subtracting 14 removes the minus sign as well)",
+            "isCorrect": false,
+            "gentleHint": "Rewrite 14 − 4x as 14 + (−4x). Subtracting 14 leaves −4x intact."
+          }
+        ]
+      },
+      {
+        "id": "alg-08-s2",
+        "question": "Dividing both sides of −4x = −12 by −4 gives which solution?",
+        "options": [
+          {
+            "id": "a",
+            "text": "x = 3",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "x = −3",
+            "isCorrect": false,
+            "gentleHint": "Negative divided by negative is positive: (−12) ÷ (−4) = +3."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "Solve: 19 − 2x = x + 4",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "Subtract x from both sides: 19 − 3x = 4"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "Subtract 19 from both sides: 3x = −15",
+          "isErrorTarget": true,
+          "correction": "Subtract 19 from both sides: −3x = −15"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "Divide by 3: x = −5"
+        }
+      ],
+      "errorStep": "Subtract 19 from both sides: 3x = −15",
+      "correctStep": "Subtract 19 from both sides: −3x = −15"
+    }
+  },
+  {
+    "id": "alg-09",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Fractional linear equation ((ax + b)/c = d)",
+    "errorPattern": "Equations · Subtracting numerator constant before clearing denominator",
+    "criterionTag": "MYP 3 · Criterion A",
+    "prompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Solving (2x + 5) / 3 = 7 gives x =",
+      "sentenceAfter": ".",
+      "options": ["8", "3", "13", "6"],
+      "correctOption": "8"
+    },
+    "deducedRuleSummary": "Clear the denominator first by multiplying both sides by 3: 2x + 5 = 21, then subtract 5 (2x = 16) and divide by 2 to get x = 8.",
+    "socraticTree": [
+      {
+        "id": "alg-09-s1",
+        "question": "In (2x + 5) / 3 = 7, the entire numerator (2x + 5) is divided by 3. What is the first inverse operation to apply?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Multiply both sides by 3 to obtain 2x + 5 = 21",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "Subtract 5 from both sides to obtain 2x / 3 = 2",
+            "isCorrect": false,
+            "gentleHint": "Because 5 is also divided by 3, it represents 5/3 — not 5. Clear the denominator first."
+          }
+        ]
+      },
+      {
+        "id": "alg-09-s2",
+        "question": "Now solve 2x + 5 = 21: subtract 5 from both sides, then divide by 2.",
+        "options": [
+          {
+            "id": "a",
+            "text": "x = 8",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "x = 13",
+            "isCorrect": false,
+            "gentleHint": "21 − 5 = 16 (not 26), and 16 ÷ 2 = 8."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "choice-gap",
+      "sentenceBefore": "Solving (3x − 4) / 2 = 7 gives x =",
+      "sentenceAfter": ".",
+      "options": ["6", "22/3", "10/3", "5"],
+      "correctOption": "6"
+    }
+  },
+  {
+    "id": "alg-10",
+    "moduleId": "algebraic-expressions-linear-equations",
+    "targetConcept": "Modelling perimeter with a linear equation",
+    "errorPattern": "Criterion C · Omitting opposite sides in perimeter model",
+    "criterionTag": "MYP 2–3 · Criteria A & C",
+    "prompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "A rectangle has width w cm and length (w + 5) cm. Its perimeter is 38 cm. Find w.",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "w + (w + 5) = 38",
+          "isErrorTarget": true,
+          "correction": "2w + 2(w + 5) = 38"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "2w + 5 = 38"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "2w = 33, so w = 16.5 cm"
+        }
+      ],
+      "errorStep": "w + (w + 5) = 38",
+      "correctStep": "2w + 2(w + 5) = 38"
+    },
+    "deducedRuleSummary": "A rectangle's perimeter includes all four sides: 2w + 2(w + 5) = 38 ⇒ 4w + 10 = 38 ⇒ 4w = 28 ⇒ w = 7 cm.",
+    "socraticTree": [
+      {
+        "id": "alg-10-s1",
+        "question": "How many widths and how many lengths make up the perimeter of a rectangle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Two widths and two lengths: P = 2w + 2(w + 5)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "One width and one length: P = w + (w + 5)",
+            "isCorrect": false,
+            "gentleHint": "Perimeter is the total distance around all four sides, not just half the rectangle."
+          }
+        ]
+      },
+      {
+        "id": "alg-10-s2",
+        "question": "Setting 2w + 2(w + 5) = 38 simplifies to 4w + 10 = 38. What is the true width w?",
+        "options": [
+          {
+            "id": "a",
+            "text": "w = 7 cm (length = 12 cm; check: 7 + 12 + 7 + 12 = 38)",
+            "isCorrect": true,
+            "gentleHint": ""
+          },
+          {
+            "id": "b",
+            "text": "w = 12 cm",
+            "isCorrect": false,
+            "gentleHint": "Subtract 10 from 38 to get 4w = 28, then divide by 4."
+          }
+        ]
+      }
+    ],
+    "reinforcementPrompt": {
+      "type": "click-error",
+      "tokens": [
+        {
+          "stepLabel": "Problem",
+          "text": "A rectangle has width w cm and length (w + 3) cm. Its perimeter is 30 cm. Find w.",
+          "readOnly": true
+        },
+        {
+          "stepLabel": "Step 1",
+          "text": "w + (w + 3) = 30",
+          "isErrorTarget": true,
+          "correction": "2w + 2(w + 3) = 30"
+        },
+        {
+          "stepLabel": "Step 2",
+          "text": "2w + 3 = 30"
+        },
+        {
+          "stepLabel": "Step 3",
+          "text": "2w = 27, so w = 13.5 cm"
+        }
+      ],
+      "errorStep": "w + (w + 3) = 30",
+      "correctStep": "2w + 2(w + 3) = 30"
+    }
+  }
+]

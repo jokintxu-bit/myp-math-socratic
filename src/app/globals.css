@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --asb-navy: #00008c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-asb-navy: var(--asb-navy);
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  --font-display: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", "Consolas",
+    monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+}
+
+@keyframes gentle-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-pop {
+  animation: gentle-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.font-display {
+  font-family: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-math {
+  font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", "Consolas",
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
